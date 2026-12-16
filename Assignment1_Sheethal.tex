@@ -1,0 +1,129 @@
+
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{titlesec}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{8pt}
+
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\titleformat{\section}{\normalsize\bfseries}
+{\thesection.}{0.5em}{}
+
+\captionsetup{font=footnotesize,skip=2pt}
+
+\begin{document}
+
+% Compact title
+\begin{center}
+    {\Large\textbf{Assignment 1: Ensemble Methods}}\\[3pt]
+    Sheethal Lakshmana\\
+\end{center}
+
+\vspace{-5pt}
+
+\section{Introduction and Experimental Setup}
+
+The objective is to investigate how the number of trees
+in a random forest affects the mean and variance of
+misclassification errors. For each experiment, 1000
+training datasets of 100 observations were generated,
+with a fixed test dataset of 1000 observations using
+seed 1234. Both predictors were independently sampled
+from $U(0,1)$. Random forests with 1, 10 and 100 trees
+were trained using the \texttt{randomForest} package.
+
+The classification conditions were:
+
+\textbf{Experiment 1:} $x_1 < x_2$.\\
+\textbf{Experiment 2:} $x_1 < 0.5$.\\
+\textbf{Experiment 3:}
+$(x_1<0.5 \land x_2<0.5)
+\lor (x_1>0.5 \land x_2>0.5)$.
+
+Node size was set to 25 for Experiments 1 and 2,
+and 12 for Experiment 3. Seed 12345 was used for
+the training repetitions.
+
+\vspace{2pt}
+
+{\centering
+\includegraphics[height=4.4cm,width=\textwidth,
+keepaspectratio]{Assignment1_Datasets.png}
+\captionof{figure}{Test datasets and true decision
+boundaries. Red and black represent classes 1 and 0,
+respectively.}
+\par}
+
+\section{Results}
+
+{\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{ccccc}
+\toprule
+Measure & Trees & Experiment 1 &
+Experiment 2 & Experiment 3 \\
+\midrule
+Mean error & 1
+& 0.201994 & 0.084496 & 0.244271 \\
+& 10
+& 0.136306 & 0.015200 & 0.122198 \\
+& 100
+& 0.112341 & 0.007163 & 0.075102 \\
+\midrule
+Variance & 1
+& 0.00312485 & 0.01599099 & 0.01235608 \\
+& 10
+& 0.00096814 & 0.00055516 & 0.00312205 \\
+& 100
+& 0.00088840 & 0.00008172 & 0.00126701 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Mean and variance of misclassification
+errors across 1000 training datasets.}
+\par}
+
+\vspace{3pt}
+
+{\centering
+\includegraphics[height=5cm,width=\textwidth,
+keepaspectratio]{Assignment1_Comparison.png}
+\captionof{figure}{Comparison of mean error and variance
+for different numbers of trees.}
+\par}
+
+\section{Discussion}
+
+\textbf{Q1. What happens with the mean error rate when
+the number of trees in the random forest grows? Why?}
+
+The mean error decreases as the number of trees
+increases in all three experiments. Majority voting
+reduces the influence of individual tree errors,
+resulting in more stable predictions. The variance
+also decreases, although the improvement in mean
+error becomes smaller as more trees are added.
+
+\vspace{2pt}
+
+\textbf{Q2. Why does Experiment 3 perform better than
+Experiment 1 when sufficient trees are used?}
+
+Experiment 3 has horizontal and vertical decision
+boundaries that align with the axis-aligned splits
+of decision trees. In contrast, the diagonal boundary
+in Experiment 1 requires multiple rectangular splits
+to approximate it. The smaller node size in Experiment 3
+also allows more detailed partitions. With 100 trees,
+Experiment 3 achieves a mean error of 7.51\%,
+compared with 11.23\% in Experiment 1.
+
+\end{document}
